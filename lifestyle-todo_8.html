@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Daily Ritual</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e10;--surface:#16161a;--surface2:#1e1e24;--border:#2a2a32;--text:#e8e6e3;--muted:#6b6878;--eat:#c9a96e;--skin:#e8a0b4;--gym:#7eb8b0;--work:#8b9de8;--home:#a8c89a;--mind:#c4a8d8;--supp:#f0b97d;--gold:#c9a96e;--r:16px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:300;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;top:-50%;left:-20%;width:70%;height:100%;background:radial-gradient(ellipse,rgba(201,169,110,.04) 0%,transparent 70%);pointer-events:none;z-index:0;}
+body::after{content:'';position:fixed;bottom:-30%;right:-10%;width:60%;height:80%;background:radial-gradient(ellipse,rgba(139,157,232,.04) 0%,transparent 70%);pointer-events:none;z-index:0;}
+.app{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:32px 24px 60px;}
+header{text-align:center;margin-bottom:32px;animation:fadeDown .8s ease both;}
+.greeting{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,6vw,56px);font-weight:300;letter-spacing:-1px;line-height:1.1;margin-bottom:6px;}
+.greeting em{font-style:italic;color:var(--gold);}
+.date-line{font-size:12px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;}
+.header-links{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap;}
+.hlink{display:inline-flex;align-items:center;gap:5px;font-size:11px;text-decoration:none;border:1px solid var(--border);padding:5px 13px;border-radius:100px;background:transparent;transition:all .2s;}
+.hlink:hover{border-color:var(--gold);color:var(--gold);}
+/* PROGRESS */
+.prog-bar{display:flex;align-items:center;justify-content:center;gap:24px;margin:24px 0;animation:fadeUp .8s ease .2s both;}
+.prog-ring{position:relative;width:80px;height:80px;}
+.prog-ring svg{transform:rotate(-90deg);}
+.prog-ring .track{stroke:var(--border);}
+.prog-ring .fill{stroke:var(--gold);stroke-dasharray:220;stroke-dashoffset:220;stroke-linecap:round;transition:stroke-dashoffset .8s cubic-bezier(.4,0,.2,1);}
+.prog-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.prog-pct{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--gold);line-height:1;}
+.prog-lbl{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.prog-stats .big{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;line-height:1;}
+.prog-stats .small{font-size:12px;color:var(--muted);}
+/* STREAK */
+.streak-bar{display:flex;align-items:center;gap:16px;padding:14px 22px;background:linear-gradient(135deg,rgba(201,169,110,.08),transparent);border-radius:var(--r);border:1px solid rgba(201,169,110,.15);margin-bottom:20px;animation:fadeUp .8s ease .1s both;}
+.streak-info{flex:1;}
+.streak-num{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--gold);line-height:1;}
+.streak-text{font-size:12px;color:var(--muted);}
+.streak-dots{display:flex;gap:5px;}
+.streak-dot{width:8px;height:8px;border-radius:50%;background:var(--border);}
+.streak-dot.done{background:var(--gold);}
+.streak-dot.today{background:var(--gold);box-shadow:0 0 6px rgba(201,169,110,.6);}
+/* MAIN TABS */
+.view-tabs{display:flex;gap:2px;background:var(--surface);border-radius:12px;padding:4px;margin-bottom:28px;border:1px solid var(--border);overflow-x:auto;animation:fadeUp .8s ease .25s both;}
+.view-tab{flex:1;padding:8px 5px;border-radius:9px;border:none;background:transparent;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:10.5px;cursor:pointer;transition:all .2s;white-space:nowrap;min-width:fit-content;}
+.view-tab.active{background:var(--surface2);color:var(--text);}
+.view-tab:hover:not(.active){color:var(--text);}
+.view{display:none;}.view.active{display:block;}
+/* CATEGORIES */
+.cats{display:flex;flex-direction:column;gap:20px;}
+.cat-sec{border-radius:var(--r);overflow:hidden;border:1px solid var(--border);background:var(--surface);}
+.cat-hdr{display:flex;align-items:center;gap:12px;padding:18px 22px;cursor:pointer;border-bottom:1px solid var(--border);background:var(--surface2);user-select:none;}
+.cat-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.cat-title{flex:1;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:400;}
+.cat-badge{font-size:11px;color:var(--muted);background:var(--bg);padding:3px 10px;border-radius:100px;border:1px solid var(--border);}
+.cat-toggle{color:var(--muted);font-size:17px;transition:transform .3s;}
+.cat-sec.collapsed .cat-toggle{transform:rotate(-90deg);}
+.cat-sec.collapsed .tasks-list{display:none;}
+.tasks-list{padding:6px 0;}
+.task-item{display:flex;align-items:flex-start;gap:12px;padding:12px 22px;border-bottom:1px solid rgba(255,255,255,.03);transition:background .2s;cursor:pointer;}
+.task-item:last-child{border-bottom:none;}
+.task-item:hover{background:rgba(255,255,255,.02);}
+.task-item.done .task-text{opacity:.35;text-decoration:line-through;}
+.task-cb{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;transition:all .2s;font-size:11px;}
+.task-cnt{flex:1;}
+.task-text{font-size:13.5px;font-weight:400;line-height:1.4;margin-bottom:3px;}
+.task-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.task-freq{font-size:11px;color:var(--muted);}
+.task-ttag{font-size:10px;padding:2px 7px;border-radius:100px;background:rgba(201,169,110,.1);color:var(--gold);border:1px solid rgba(201,169,110,.2);}
+/* TIMELINE */
+.tl-section{border-radius:var(--r);border:1px solid var(--border);background:var(--surface);padding:22px;margin-bottom:20px;}
+.tl-title{font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:18px;}
+.tl{display:flex;flex-direction:column;position:relative;}
+.tl::before{content:'';position:absolute;left:50px;top:12px;bottom:12px;width:1px;background:var(--border);}
+.tl-item{display:flex;gap:14px;align-items:flex-start;padding:8px 0;}
+.tl-time{width:50px;font-size:10px;color:var(--muted);text-align:right;padding-top:3px;flex-shrink:0;}
+.tl-dot{width:10px;height:10px;border-radius:50%;background:var(--border);margin-top:4px;flex-shrink:0;position:relative;z-index:1;}
+.tl-dot.active{background:var(--gold);box-shadow:0 0 8px rgba(201,169,110,.5);}
+.tl-cnt{flex:1;}
+.tl-name{font-size:13px;font-weight:400;}
+.tl-sub{font-size:11px;color:var(--muted);margin-top:1px;}
+.pill{display:inline-block;font-size:9px;padding:1px 7px;border-radius:100px;margin-left:6px;vertical-align:middle;}
+.pill-s{background:rgba(240,185,125,.15);color:var(--supp);border:1px solid rgba(240,185,125,.25);}
+.pill-g{background:rgba(126,184,176,.12);color:var(--gym);border:1px solid rgba(126,184,176,.2);}
+/* HEALTHY CALENDAR */
+.cal-section{border-radius:var(--r);border:1px solid var(--border);background:var(--surface);padding:22px;margin-bottom:20px;}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.cal-title{font-family:'Cormorant Garamond',serif;font-size:20px;}
+.cal-nav{display:flex;align-items:center;gap:10px;}
+.cal-nav-btn{width:30px;height:30px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;transition:all .2s;}
+.cal-nav-btn:hover{border-color:var(--gold);color:var(--gold);}
+.cal-month-lbl{font-size:13px;color:var(--muted);min-width:110px;text-align:center;}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;}
+.cal-wd{padding:7px 2px;text-align:center;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:8px;font-size:11px;color:var(--muted);cursor:default;gap:1px;position:relative;min-height:40px;}
+.cal-day.today{background:rgba(201,169,110,.1);color:var(--gold);font-weight:500;}
+.cal-day.perfect{background:linear-gradient(135deg,rgba(201,169,110,.15),rgba(201,169,110,.05));}
+.cal-day.partial{background:rgba(196,168,216,.06);}
+.cal-day.has-sport{border:1px solid rgba(126,184,176,.3);}
+.cal-day.has-groc{border:1px solid rgba(201,169,110,.35);}
+.cal-gem{font-size:10px;line-height:1;}
+/* sport event dots */
+.sport-dots{display:flex;gap:2px;justify-content:center;margin-top:1px;}
+.sport-dot{width:4px;height:4px;border-radius:50%;}
+.dot-tennis{background:#7eb8b0;}
+.dot-pilates{background:#e8a0b4;}
+.dot-padel{background:#8b9de8;}
+.dot-groc{background:#c9a96e;}
+/* calendar legend */
+.cal-legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);font-size:11px;color:var(--muted);}
+.cal-legend span{display:flex;align-items:center;gap:5px;}
+/* ACHIEVEMENT */
+.ach-header{margin-bottom:20px;}
+.ach-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;margin-bottom:4px;}
+.ach-title em{font-style:italic;color:var(--gold);}
+.ach-sub{font-size:12px;color:var(--muted);}
+/* Two column layout for achievement + milestone on desktop */
+.ach-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:700px){.ach-grid{grid-template-columns:1fr 1fr;}}
+.ach-col{}
+.m-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px;}
+.sum-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;text-align:center;}
+.sum-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;line-height:1;color:var(--gold);}
+.sum-lbl{font-size:10px;color:var(--muted);margin-top:3px;}
+.big-cal-grid{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:20px;}
+.big-cal-wds{display:grid;grid-template-columns:repeat(7,1fr);background:var(--surface2);border-bottom:1px solid var(--border);}
+.big-cal-wd{padding:9px 4px;text-align:center;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);}
+.big-cal-days{display:grid;grid-template-columns:repeat(7,1fr);}
+.big-cal-day{aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border-right:1px solid var(--border);border-bottom:1px solid var(--border);cursor:pointer;transition:background .2s;gap:1px;padding:3px;min-height:48px;}
+.big-cal-day:nth-child(7n){border-right:none;}
+.big-cal-day.empty{cursor:default;background:rgba(0,0,0,.08);}
+.big-cal-day.today{background:rgba(201,169,110,.07);}
+.big-cal-day.perfect{background:linear-gradient(135deg,rgba(201,169,110,.13),rgba(201,169,110,.04));}
+.big-cal-day.partial{background:rgba(196,168,216,.05);}
+.big-cal-dn{font-size:11px;color:var(--muted);line-height:1;}
+.big-cal-day.today .big-cal-dn{color:var(--gold);font-weight:500;}
+.big-cal-day.future .big-cal-dn{opacity:.25;}
+.big-cal-day.perfect .big-cal-dn{color:var(--gold);}
+.big-cal-gem{font-size:14px;line-height:1;}
+.big-cal-sc{font-size:8px;color:var(--muted);line-height:1;}
+.bdg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:20px;}
+.bdg-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px 12px;text-align:center;position:relative;overflow:hidden;}
+.bdg-card.on{border-color:rgba(201,169,110,.35);background:linear-gradient(135deg,rgba(201,169,110,.09),var(--surface));}
+.bdg-card.off{opacity:.4;filter:grayscale(1);}
+.bdg-ico{font-size:28px;margin-bottom:7px;}
+.bdg-name{font-size:11px;font-weight:500;margin-bottom:3px;}
+.bdg-desc{font-size:10px;color:var(--muted);line-height:1.4;}
+.bdg-unlock{font-size:10px;color:var(--gold);margin-top:5px;font-weight:500;}
+.perf-list{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;margin-bottom:20px;}
+.perf-hdr{padding:14px 18px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'Cormorant Garamond',serif;font-size:17px;}
+.perf-item{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px;}
+.perf-item:last-child{border-bottom:none;}
+.perf-date{color:var(--gold);font-size:11px;min-width:85px;}
+.perf-bw{flex:1;background:var(--bg);height:5px;border-radius:3px;overflow:hidden;}
+.perf-b{height:100%;background:linear-gradient(90deg,var(--gold),#e8c98e);border-radius:3px;transition:width 1s;}
+/* MILESTONE panel */
+.ms-hero{background:linear-gradient(135deg,rgba(201,169,110,.1),rgba(126,184,176,.06));border:1px solid rgba(201,169,110,.25);border-radius:var(--r);padding:20px;margin-bottom:16px;text-align:center;}
+.ms-hero-num{font-family:'Cormorant Garamond',serif;font-size:56px;font-weight:300;color:var(--gold);line-height:1;}
+.ms-weight-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0;}
+.ms-w-card{background:rgba(0,0,0,.3);border-radius:10px;padding:10px;border:1px solid var(--border);text-align:center;}
+.ms-w-num{font-family:'Cormorant Garamond',serif;font-size:22px;line-height:1;margin-bottom:2px;}
+.ms-w-lbl{font-size:10px;color:var(--muted);}
+.ms-overall-bar{background:var(--bg);height:8px;border-radius:4px;overflow:hidden;margin-bottom:6px;}
+.ms-overall-fill{height:100%;background:linear-gradient(90deg,var(--gold),#7eb8b0);border-radius:4px;transition:width 1s;}
+.ms-input-row{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+.ms-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;transition:border-color .2s;min-width:120px;}
+.ms-input:focus{border-color:var(--gold);}
+.ms-save-btn{padding:10px 20px;background:var(--gold);border:none;border-radius:10px;color:#0e0e10;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;}
+.ms-list{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.ms-item{border-radius:12px;border:1px solid var(--border);background:var(--surface);overflow:hidden;}
+.ms-item.done-ms{border-color:rgba(201,169,110,.4);background:linear-gradient(135deg,rgba(201,169,110,.06),var(--surface));}
+.ms-item.current-ms{border-color:rgba(126,184,176,.4);background:linear-gradient(135deg,rgba(126,184,176,.06),var(--surface));}
+.ms-item-hdr{padding:14px 16px;display:flex;align-items:center;gap:12px;}
+.ms-item-ico{font-size:24px;flex-shrink:0;}
+.ms-item-info{flex:1;}
+.ms-item-title{font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:1px;}
+.ms-item-sub{font-size:11px;color:var(--muted);}
+.ms-item-status{font-size:10px;padding:3px 10px;border-radius:100px;border:1px solid var(--border);color:var(--muted);}
+.ms-item.done-ms .ms-item-status{background:rgba(201,169,110,.15);border-color:var(--gold);color:var(--gold);}
+.ms-item.current-ms .ms-item-status{background:rgba(126,184,176,.12);border-color:var(--gym);color:var(--gym);}
+.ms-item-body{padding:0 16px 12px;}
+.ms-prog-bar{background:var(--bg);height:5px;border-radius:3px;overflow:hidden;}
+.ms-prog-fill{height:100%;background:linear-gradient(90deg,var(--gym),var(--gold));border-radius:3px;transition:width 1s;}
+.ms-log{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;}
+.ms-log-hdr{padding:14px 18px;background:var(--surface2);border-bottom:1px solid var(--border);font-family:'Cormorant Garamond',serif;font-size:17px;}
+.ms-log-list{max-height:260px;overflow-y:auto;}
+.ms-log-item{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px;}
+.ms-log-item:last-child{border-bottom:none;}
+.ms-log-date{color:var(--muted);font-size:11px;min-width:85px;}
+.ms-log-w{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);line-height:1;min-width:65px;}
+.ms-log-delta{font-size:11px;padding:2px 7px;border-radius:100px;}
+.d-down{background:rgba(126,184,176,.1);color:var(--gym);border:1px solid rgba(126,184,176,.2);}
+.d-up{background:rgba(232,138,138,.1);color:#e88a8a;border:1px solid rgba(232,138,138,.2);}
+.d-same{background:rgba(107,104,120,.1);color:var(--muted);border:1px solid var(--border);}
+/* WEALTHY CAL */
+.wealthy-grid{display:grid;grid-template-columns:1fr;gap:20px;}
+@media(min-width:700px){.wealthy-grid{grid-template-columns:1fr 1fr;}}
+.wcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:22px;}
+.wcard-title{font-family:'Cormorant Garamond',serif;font-size:22px;margin-bottom:16px;display:flex;align-items:center;gap:8px;}
+.wcard-title em{font-style:italic;color:var(--gold);}
+/* Financial input */
+.fin-input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;margin-bottom:10px;transition:border-color .2s;}
+.fin-input:focus{border-color:var(--gold);}
+.fin-row{display:flex;gap:8px;margin-bottom:10px;}
+.fin-btn{padding:9px 18px;border-radius:10px;border:none;background:var(--gold);color:#0e0e10;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;}
+.fin-btn.secondary{background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+.fin-btn.secondary:hover{border-color:var(--gold);color:var(--gold);}
+.fin-goal-list{display:flex;flex-direction:column;gap:10px;}
+.fin-goal{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;}
+.fin-goal-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.fin-goal-ico{font-size:20px;}
+.fin-goal-name{flex:1;font-size:13px;font-weight:400;}
+.fin-goal-pct{font-size:12px;color:var(--gold);}
+.fin-goal-bar-wrap{background:var(--bg);height:5px;border-radius:3px;overflow:hidden;margin-bottom:5px;}
+.fin-goal-bar{height:100%;background:linear-gradient(90deg,var(--gold),#e8c98e);border-radius:3px;transition:width .8s;}
+.fin-goal-nums{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);}
+.fin-goal-del{font-size:11px;color:rgba(232,138,138,.6);cursor:pointer;border:none;background:none;padding:2px 6px;}
+.fin-log-list{max-height:220px;overflow-y:auto;margin-top:12px;}
+.fin-log-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:12px;}
+.fin-log-item:last-child{border-bottom:none;}
+.fin-log-date{color:var(--muted);font-size:11px;min-width:80px;}
+.fin-log-amount{font-family:'Cormorant Garamond',serif;font-size:18px;min-width:80px;}
+.fin-log-cat{font-size:10px;padding:2px 7px;border-radius:100px;background:rgba(201,169,110,.1);color:var(--gold);}
+.fin-log-del{margin-left:auto;font-size:11px;color:rgba(232,138,138,.5);cursor:pointer;border:none;background:none;}
+/* SIM */
+.sim-bar{display:flex;align-items:center;gap:8px;padding:9px 13px;background:rgba(139,157,232,.05);border:1px solid rgba(139,157,232,.12);border-radius:10px;margin-bottom:18px;flex-wrap:wrap;}
+.sim-lbl{font-size:11px;color:var(--muted);flex:1;}
+.sim-btn{padding:5px 11px;border-radius:7px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .2s;}
+.sim-btn:hover{border-color:var(--gold);color:var(--gold);}
+.sim-btn.red:hover{border-color:#e88a8a;color:#e88a8a;}
+/* CELEBRATION */
+.celeb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:200;align-items:center;justify-content:center;backdrop-filter:blur(4px);}
+.celeb.show{display:flex;}
+.celeb-box{background:var(--surface);border:1px solid rgba(201,169,110,.3);border-radius:22px;padding:36px;text-align:center;max-width:340px;}
+.celeb-ico{font-size:56px;margin-bottom:14px;}
+.celeb-title{font-family:'Cormorant Garamond',serif;font-size:30px;color:var(--gold);margin-bottom:7px;}
+.celeb-sub{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6;}
+.celeb-close{padding:9px 26px;background:var(--gold);border:none;border-radius:10px;color:#0e0e10;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;}
+/* TOAST */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:11px 18px;font-size:13px;display:flex;align-items:center;gap:8px;z-index:100;transition:transform .4s cubic-bezier(.34,1.56,.64,1);white-space:nowrap;max-width:92vw;}
+.toast.show{transform:translateX(-50%) translateY(0);}
+/* Mobile-friendly improvements */
+@media(max-width:600px){
+  .app{padding:20px 14px 60px;}
+  .greeting{font-size:clamp(28px,8vw,44px);}
+  .view-tabs{border-radius:10px;}
+  .view-tab{font-size:10px;padding:7px 4px;}
+  .ms-weight-row{grid-template-columns:repeat(3,1fr);}
+  .ach-grid{grid-template-columns:1fr;}
+  .wealthy-grid{grid-template-columns:1fr;}
+  .m-summary{grid-template-columns:repeat(3,1fr);}
+  .sum-num{font-size:22px;}
+  .tl::before{left:46px;}
+  .tl-time{width:46px;}
+  .fin-row{flex-direction:column;}
+  .fin-row input,.fin-row button{width:100%;}
+}
+/* Healthy weekly table */
+.hw-cell{padding:10px 8px;border:1px solid var(--border);vertical-align:top;min-width:90px;cursor:pointer;}
+.hw-cell:focus{outline:none;background:rgba(201,169,110,.04);}
+.hw-fixed{padding:10px 12px;border:1px solid var(--border);background:var(--surface2);font-size:12px;font-weight:500;white-space:nowrap;vertical-align:middle;}
+.hw-gym{background:rgba(126,184,176,.08);color:var(--gym);font-size:12px;font-weight:500;}
+.hw-tennis{background:rgba(126,184,176,.08);color:var(--gym);font-size:12px;font-weight:500;}
+.hw-pilates{background:rgba(232,160,180,.08);color:var(--skin);font-size:12px;font-weight:500;}
+.hw-padel{background:rgba(139,157,232,.08);color:var(--work);font-size:12px;font-weight:500;}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<div class="celeb" id="celeb">
+  <div class="celeb-box">
+    <div class="celeb-ico">🌟</div>
+    <div class="celeb-title">Sempurna!</div>
+    <div class="celeb-sub">Semua task selesai hari ini!<br>Bintang hari ini milikmu ⭐</div>
+    <button class="celeb-close" onclick="document.getElementById('celeb').classList.remove('show')">Terima kasih 🙏</button>
+  </div>
+</div>
+
+<div class="app">
+<header>
+  <div class="greeting">My Daily <em>Ritual</em></div>
+  <div class="date-line" id="dateDisplay"></div>
+  <div class="header-links">
+    <a href="art-meal.html" class="hlink" style="color:var(--home);border-color:rgba(168,200,154,.3)">🧹 ART &amp; Meal Plan ↗</a>
+    <span id="syncStatus" style="font-size:11px;color:var(--muted);padding:5px 10px;border:1px solid var(--border);border-radius:100px">💾 Local</span>
+  </div>
+</header>
+
+<div class="streak-bar">
+  <div style="font-size:26px">🔥</div>
+  <div class="streak-info">
+    <div class="streak-num" id="streakNum">0</div>
+    <div class="streak-text">hari berturut-turut</div>
+  </div>
+  <div class="streak-dots" id="streakDots"></div>
+</div>
+
+<div class="prog-bar">
+  <div class="prog-ring">
+    <svg width="80" height="80" viewBox="0 0 80 80">
+      <circle class="track" cx="40" cy="40" r="35" fill="none" stroke-width="4"/>
+      <circle class="fill" id="progFill" cx="40" cy="40" r="35" fill="none" stroke-width="4"/>
+    </svg>
+    <div class="prog-center">
+      <span class="prog-pct" id="progPct">0%</span>
+      <span class="prog-lbl">done</span>
+    </div>
+  </div>
+  <div class="prog-stats">
+    <div class="big"><span id="doneCnt">0</span><span style="font-size:20px;color:var(--muted)"> / </span><span id="totalCnt">0</span></div>
+    <div class="small">task hari ini</div>
+  </div>
+</div>
+
+<div class="view-tabs">
+  <button class="view-tab active" onclick="switchView('today',this)">Hari Ini</button>
+  <button class="view-tab" onclick="switchView('healthy',this)">🌿 Healthy Calendar</button>
+  <button class="view-tab" onclick="switchView('achieve',this)">✨ Achievement</button>
+  <button class="view-tab" onclick="switchView('wealthy',this)">💰 Wealthy Calendar</button>
+</div>
+
+<!-- TODAY -->
+<div class="view active" id="view-today">
+  <div class="tl-section">
+    <div class="tl-title" style="display:flex;align-items:center;justify-content:space-between">
+      <span>🕕 Rutinitas Harian</span>
+      <button onclick="resetDailyTasks()" style="padding:5px 13px;border-radius:100px;border:1px solid rgba(232,138,138,.4);background:rgba(232,138,138,.08);color:#e88a8a;font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer">↺ Reset</button>
+    </div>
+    <div class="tl" id="tlEl"></div>
+  </div>
+</div>
+
+<!-- HEALTHY CALENDAR -->
+<div class="view" id="view-healthy">
+  <div class="tl-section">
+    <div class="tl-title" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+      <span>🌿 Healthy Calendar</span>
+      <button onclick="clearHWeekly()" style="padding:5px 13px;border-radius:100px;border:1px solid rgba(232,138,138,.4);background:rgba(232,138,138,.08);color:#e88a8a;font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer">↺ Reset</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table id="hWeekTable" style="width:100%;border-collapse:collapse;font-size:12px;min-width:560px">
+        <thead>
+          <tr>
+            <th style="padding:10px 12px;text-align:left;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap">Waktu</th>
+            <th style="padding:10px 8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase">Senin</th>
+            <th style="padding:10px 8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase">Selasa</th>
+            <th style="padding:10px 8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase">Rabu</th>
+            <th style="padding:10px 8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase">Kamis</th>
+            <th style="padding:10px 8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase">Jumat</th>
+            <th style="padding:10px 8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase">Sabtu</th>
+            <th style="padding:10px 8px;background:var(--surface2);border:1px solid var(--border);color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase">Minggu</th>
+          </tr>
+        </thead>
+        <tbody id="hWeekBody"></tbody>
+      </table>
+    </div>
+    <div style="margin-top:10px;font-size:11px;color:var(--muted)">💡 Klik sel kosong untuk mengetik. Perubahan tersimpan otomatis.</div>
+  </div>
+</div>
+
+<!-- ACHIEVEMENT + MILESTONE side by side -->
+<div class="view" id="view-achieve">
+  <div class="ach-grid">
+    <!-- Achievement col -->
+    <div class="ach-col">
+      <div class="ach-header">
+        <div class="ach-title">Hall of <em>Achievement</em></div>
+        <div class="ach-sub">Selesaikan semua task → ⭐ di kalender</div>
+      </div>
+      <div class="sim-bar">
+        <span class="sim-lbl">🎮 Demo</span>
+        <button class="sim-btn" onclick="simPerfect()">+ Hari Sempurna</button>
+        <button class="sim-btn" onclick="simPartial()">+ Sebagian</button>
+        <button class="sim-btn red" onclick="clearMon()">Reset</button>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:16px">
+        <button onclick="changeAchMon(-1)" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">‹</button>
+        <div id="achMonLbl" style="font-family:'Cormorant Garamond',serif;font-size:20px;min-width:180px;text-align:center"></div>
+        <button onclick="changeAchMon(1)" style="width:32px;height:32px;border-radius:50%;border:1px solid var(--border);background:var(--surface2);color:var(--muted);cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center">›</button>
+      </div>
+      <div class="m-summary" id="achSummary"></div>
+      <div class="big-cal-grid">
+        <div class="big-cal-wds">
+          <div class="big-cal-wd">Min</div><div class="big-cal-wd">Sen</div><div class="big-cal-wd">Sel</div>
+          <div class="big-cal-wd">Rab</div><div class="big-cal-wd">Kam</div><div class="big-cal-wd">Jum</div><div class="big-cal-wd">Sab</div>
+        </div>
+        <div class="big-cal-days" id="achCal"></div>
+      </div>
+      <div class="bdg-grid" id="bdgGrid"></div>
+      <div class="perf-list">
+        <div class="perf-hdr">⭐ Hari Sempurna Bulan Ini</div>
+        <div id="perfList"></div>
+      </div>
+    </div>
+    <!-- Milestone col -->
+    <div class="ach-col">
+      <div class="ach-header">
+        <div class="ach-title">🎯 <em>Milestone</em></div>
+
+      </div>
+      <!-- Berat Awal (lock) -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:12px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:10px">⚖️ Berat Awal</div>
+        <div id="startWeightDisplay"></div>
+      </div>
+      <!-- Berat Saat Ini hero -->
+      <div class="ms-hero" id="msHero"></div>
+      <!-- Catat harian -->
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;margin-bottom:14px">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:16px;margin-bottom:10px">📊 Catat Berat Hari Ini</div>
+        <div class="ms-input-row">
+          <input class="ms-input" id="weightInput" type="number" step="0.1" min="40" max="200" placeholder="Contoh: 85.5 kg">
+          <button class="ms-save-btn" onclick="logWeight()">Simpan ⚖️</button>
+        </div>
+      </div>
+      <div class="ms-list" id="msList"></div>
+      <div class="ms-log">
+        <div class="ms-log-hdr">📋 Riwayat Berat</div>
+        <div class="ms-log-list" id="msLogList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WEALTHY CALENDAR + FINANCIAL GOAL -->
+<div class="view" id="view-wealthy">
+  <div class="wealthy-grid">
+
+    <!-- ── WEALTHY CALENDAR ── -->
+    <div class="wcard">
+      <div class="wcard-title">💰 Wealthy <em>Calendar</em></div>
+
+      <!-- Monthly summary cards -->
+      <div id="finSummary" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:18px"></div>
+
+      <!-- Quick expense buttons -->
+      <div style="margin-bottom:14px">
+        <div style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px">⚡ Catat Cepat</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <button onclick="quickCat('🛒 Kebutuhan')" class="qcat-btn" style="padding:6px 12px;border-radius:100px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .2s">🛒 Kebutuhan</button>
+          <button onclick="quickCat('🍽️ Makan')" class="qcat-btn" style="padding:6px 12px;border-radius:100px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .2s">🍽️ Makan</button>
+          <button onclick="quickCat('🏥 Kesehatan')" class="qcat-btn" style="padding:6px 12px;border-radius:100px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .2s">🏥 Kesehatan</button>
+          <button onclick="quickCat('🎉 Lifestyle')" class="qcat-btn" style="padding:6px 12px;border-radius:100px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .2s">🎉 Lifestyle</button>
+          <button onclick="quickCat('🚗 Transport')" class="qcat-btn" style="padding:6px 12px;border-radius:100px;border:1px solid var(--border);background:var(--surface2);color:var(--muted);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer;transition:all .2s">🚗 Transport</button>
+          <button onclick="quickCat('💰 Pemasukan')" class="qcat-btn" style="padding:6px 12px;border-radius:100px;border:1px solid rgba(168,200,154,.3);background:rgba(168,200,154,.08);color:var(--home);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer">💰 Pemasukan</button>
+          <button onclick="quickCat('🎯 Investasi')" class="qcat-btn" style="padding:6px 12px;border-radius:100px;border:1px solid rgba(201,169,110,.3);background:rgba(201,169,110,.08);color:var(--gold);font-family:'DM Sans',sans-serif;font-size:11px;cursor:pointer">🎯 Investasi</button>
+        </div>
+      </div>
+
+      <!-- Input form -->
+      <div id="finForm" style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px">
+        <div style="font-size:12px;color:var(--gold);font-weight:500;margin-bottom:10px" id="finFormCatLabel">Pilih kategori di atas →</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <input class="fin-input" id="finAmt" type="number" inputmode="numeric" placeholder="Jumlah (Rp)" style="margin-bottom:0">
+          <input class="fin-input" id="finNote" type="text" placeholder="Keterangan (opsional)" style="margin-bottom:0">
+          <div style="display:flex;gap:8px">
+            <button class="fin-btn" onclick="addTransaction()" style="flex:1">+ Simpan</button>
+            <button onclick="openWAPrompt()" style="padding:9px 14px;border-radius:10px;border:1px solid rgba(37,211,102,.3);background:rgba(37,211,102,.08);color:#25d366;font-family:'DM Sans',sans-serif;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="#25d366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              WA
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Log riwayat -->
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;overflow:hidden">
+        <div style="padding:12px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+          <span style="font-family:'Cormorant Garamond',serif;font-size:16px">Riwayat Bulan Ini</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <button onclick="exportToWA()" style="padding:4px 10px;border-radius:100px;border:1px solid rgba(37,211,102,.3);background:rgba(37,211,102,.08);color:#25d366;font-family:'DM Sans',sans-serif;font-size:10px;cursor:pointer">📤 WA</button>
+            <button onclick="clearFinLog()" style="font-size:10px;color:rgba(232,138,138,.6);border:none;background:none;cursor:pointer">↺ Reset</button>
+          </div>
+        </div>
+        <div class="fin-log-list" id="finLog"></div>
+      </div>
+    </div>
+
+    <!-- ── FINANCIAL GOAL ── -->
+    <div class="wcard">
+      <div class="wcard-title">🎯 Financial <em>Goal</em></div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px">Pantau kemajuan target finansial kamu</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+        <input class="fin-input" id="goalName" type="text" placeholder="Nama goal (misal: Dana Darurat)">
+        <div class="fin-row">
+          <input class="fin-input" id="goalTarget" type="number" placeholder="Target (Rp)" style="margin-bottom:0;flex:1">
+          <input class="fin-input" id="goalEmoji" type="text" placeholder="Emoji" style="margin-bottom:0;width:56px;flex:none;text-align:center">
+        </div>
+        <button class="fin-btn" onclick="addGoal()">+ Tambah Goal</button>
+      </div>
+      <div class="fin-goal-list" id="goalsList"></div>
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px">Tambah tabungan ke goal:</div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <select class="fin-input" id="goalSelect" style="margin-bottom:0"></select>
+          <div class="fin-row">
+            <input class="fin-input" id="goalAddAmt" type="number" placeholder="Jumlah (Rp)" style="margin-bottom:0;flex:1">
+            <button class="fin-btn" onclick="addToGoal()">+ Tabung</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /app -->
+<div class="toast" id="toast">✨ <span id="toastMsg"></span></div>
+
+<script>
+// ── DATA ──
+const ALL_TASKS = [
+  {id:'m1',text:'Bangun pukul 06:00',cat:'mind',emoji:'⏰',freq:'Setiap hari'},
+  {id:'m2',text:'Meditasi & Chanting 1 jam',cat:'mind',emoji:'🙏',freq:'Setiap malam',timeTag:'22:00'},
+  {id:'m3',text:'Intermittent Fasting (09:00–15:00)',cat:'mind',emoji:'⏳',freq:'Setiap hari'},
+  {id:'e1',text:'Minum Probiotik',cat:'eat',emoji:'🦠',freq:'Setiap hari',timeTag:'08:45'},
+  {id:'e2',text:'Makan sehat sesuai IF window',cat:'eat',emoji:'🥗',freq:'Setiap hari'},
+  {id:'e3',text:'Minum Omega-3 + Vitamin D + Zinc',cat:'eat',emoji:'💊',freq:'Setiap hari',timeTag:'12:30'},
+  {id:'e4',text:'Minum Magnesium',cat:'eat',emoji:'🌙💊',freq:'Setiap hari',timeTag:'20:45'},
+  {id:'s1',text:'Skincare pagi',cat:'skin',emoji:'🌅',freq:'Setiap hari'},
+  {id:'s2',text:'Skincare malam',cat:'skin',emoji:'🌙',freq:'Setiap hari'},
+  {id:'g1',text:'Gym',cat:'gym',emoji:'🏋️',freq:'Senin–Jumat',timeTag:'07:00'},
+  {id:'g2',text:'Latihan Tennis',cat:'gym',emoji:'🎾',freq:'Setiap Selasa after 18:00',timeTag:'18:00+'},
+  {id:'g3',text:'Pilates',cat:'gym',emoji:'🧘',freq:'Setiap Rabu after 18:00',timeTag:'18:00+'},
+  {id:'g4',text:'Mabar Padel',cat:'gym',emoji:'🏸',freq:'Setiap Kamis after 18:00',timeTag:'18:00+'},
+  {id:'w1',text:'Deep work session pagi',cat:'work',emoji:'🎯',freq:'Setiap hari'},
+  {id:'w2',text:'Review to-do & email',cat:'work',emoji:'📬',freq:'Setiap hari'},
+  {id:'w3',text:'Wrap up & plan besok',cat:'work',emoji:'📝',freq:'Setiap hari'},
+];
+const TOTAL = ALL_TASKS.length;
+
+const CATS = [
+  {id:'mind',icon:'🧘',title:'Jiwa',color:'--mind'},
+  {id:'eat',icon:'🥗',title:'Makan & Suplemen',color:'--eat'},
+  {id:'skin',icon:'✨',title:'Skincare',color:'--skin'},
+  {id:'gym',icon:'💪',title:'Olahraga',color:'--gym'},
+  {id:'work',icon:'💼',title:'Kerja',color:'--work'},
+];
+
+const TIMELINE = [
+  {time:'06:00',name:'Bangun pagi',sub:'Start the day with intention'},
+  {time:'06:15',name:'Skincare pagi',sub:'Morning glow ritual'},
+  {time:'07:00',name:'Gym',sub:'Senin–Jumat',pill:'g'},
+  {time:'08:45',name:'Minum Probiotik',sub:'15 menit sebelum buka IF window',pill:'s'},
+  {time:'09:00',name:'Buka puasa IF + Sarapan',sub:'Jendela makan mulai'},
+  {time:'09:30',name:'Deep Work',sub:'Focus block tanpa distraksi'},
+  {time:'12:00',name:'Makan siang',sub:'Pertengahan jendela IF'},
+  {time:'12:30',name:'Minum Omega-3 · Vitamin D · Zinc',sub:'Setelah makan siang',pill:'s'},
+  {time:'13:00',name:'Meeting / Terapi',sub:''},
+  {time:'16:30',name:'Wrap up & Plan untuk besok',sub:'Tutup laptop'},
+  {time:'18:00',name:'Tennis / Pilates / Padel',sub:'Selasa · Rabu · Kamis',pill:'g'},
+  {time:'20:45',name:'Minum Magnesium',sub:'Sebelum skincare malam',pill:'s'},
+  {time:'21:00',name:'Skincare malam',sub:'Night routine'},
+  {time:'22:00',name:'Meditasi & Chanting 1 jam',sub:'✨ Sacred hour sebelum tidur'},
+  {time:'23:00',name:'Tidur',sub:'Rest & recover'},
+];
+
+const BADGES = [
+  {id:'b1',icon:'⭐',name:'Bintang Pertama',desc:'Semua task selesai dalam 1 hari',req:(p)=>p>=1},
+  {id:'b2',icon:'🌟',name:'Tiga Bintang',desc:'3 hari sempurna berturut-turut',req:(p,s)=>s>=3},
+  {id:'b3',icon:'🔥',name:'On Fire',desc:'5 hari sempurna berturut-turut',req:(p,s)=>s>=5},
+  {id:'b4',icon:'🏆',name:'Week Warrior',desc:'7 hari sempurna dalam sebulan',req:(p)=>p>=7},
+  {id:'b5',icon:'💎',name:'Diamond Week',desc:'14 hari sempurna dalam sebulan',req:(p)=>p>=14},
+  {id:'b6',icon:'🌕',name:'Full Moon',desc:'28 hari sempurna dalam sebulan',req:(p)=>p>=28},
+];
+
+const MS_CHECKPOINTS = [
+  {kg:2,label:'Langkah Pertama',icon:'👣',sub:'Bulan 1 — adaptasi & kebiasaan baru'},
+  {kg:5,label:'5 kg Turun!',icon:'🌱',sub:'Bulan 2 — tubuh lebih ringan'},
+  {kg:8,label:'Momentum Kuat',icon:'💪',sub:'Bulan 3 — lemak visceral berkurang'},
+  {kg:10,label:'Setengah Jalan!',icon:'🏅',sub:'Bulan 4 — 50% target. Luar biasa!'},
+  {kg:13,label:'Lebih dari Separuh',icon:'🌟',sub:'Bulan 5 — energi meningkat'},
+  {kg:16,label:'Hampir Sampai',icon:'🔥',sub:'Bulan 6 — 80% selesai'},
+  {kg:18,label:'Finish Line Terlihat!',icon:'🎯',sub:'Bulan 7 — hampir sampai!'},
+  {kg:20,label:'Target Tercapai! 🎉',icon:'🏆',sub:'BERAT BADAN IDEAL!'},
+];
+
+// ── STATE ──
+// ════════════════════════════════════════════════════
+// CLOUD SYNC — Google Apps Script
+// Paste your Web App URL here after setup:
+const SCRIPT_URL = 'PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+// ════════════════════════════════════════════════════
+
+const CLOUD_ENABLED = SCRIPT_URL !== 'PASTE_YOUR_APPS_SCRIPT_URL_HERE';
+let _syncPending = false;
+let _syncTimer = null;
+
+async function cloudSave(key, value) {
+  if (!CLOUD_ENABLED) return;
+  try {
+    await fetch(SCRIPT_URL, {
+      method: 'POST',
+      body: JSON.stringify({ key, value }),
+      headers: { 'Content-Type': 'application/json' }
+    });
+  } catch(e) {
+    console.warn('Cloud save failed:', e);
+  }
+}
+
+async function cloudLoad(key) {
+  if (!CLOUD_ENABLED) return null;
+  try {
+    const r = await fetch(SCRIPT_URL + '?key=' + encodeURIComponent(key));
+    const d = await r.json();
+    return d.value || null;
+  } catch(e) {
+    console.warn('Cloud load failed:', e);
+    return null;
+  }
+}
+
+async function syncToCloud() {
+  if (!CLOUD_ENABLED) return;
+  // Show sync indicator
+  showSyncStatus('syncing');
+  try {
+    const payload = JSON.stringify({tasks, history, weightLog, finLog, goals, startWeight, startWeightLocked});
+    await cloudSave('mdr_main', payload);
+    showSyncStatus('ok');
+  } catch(e) {
+    showSyncStatus('error');
+  }
+}
+
+async function loadFromCloud() {
+  if (!CLOUD_ENABLED) return false;
+  showSyncStatus('syncing');
+  try {
+    const val = await cloudLoad('mdr_main');
+    if (val) {
+      const s = JSON.parse(val);
+      tasks = s.tasks || {};
+      history = s.history || {};
+      weightLog = s.weightLog || [];
+      finLog = s.finLog || [];
+      goals = s.goals || [];
+      startWeight = s.startWeight || null;
+      startWeightLocked = s.startWeightLocked || false;
+      showSyncStatus('ok');
+      return true;
+    }
+  } catch(e) {
+    showSyncStatus('error');
+  }
+  return false;
+}
+
+function showSyncStatus(status) {
+  const el = document.getElementById('syncStatus');
+  if (!el) return;
+  if (status === 'syncing') {
+    el.textContent = '☁️ Syncing…';
+    el.style.color = 'var(--muted)';
+  } else if (status === 'ok') {
+    el.textContent = '✓ Synced';
+    el.style.color = 'var(--home)';
+    setTimeout(() => { if(el) el.textContent = CLOUD_ENABLED ? '☁️ Cloud On' : '💾 Local'; }, 3000);
+  } else {
+    el.textContent = '⚠ Sync error';
+    el.style.color = '#e88a8a';
+  }
+}
+
+function scheduleSyncToCloud() {
+  // Debounce: sync 2s after last change
+  clearTimeout(_syncTimer);
+  _syncTimer = setTimeout(syncToCloud, 2000);
+}
+
+let tasks={}, history={}, weightLog=[], finLog=[], goals=[], startWeight=null, startWeightLocked=false;
+let achY=new Date().getFullYear(), achM=new Date().getMonth();
+let celebShown=false;
+
+function dKey(d){return d.toISOString().slice(0,10);}
+function load(){
+  try{
+    const s=JSON.parse(localStorage.getItem('mdr_v7')||'{}');
+    tasks=s.tasks||{}; history=s.history||{}; weightLog=s.weightLog||[];
+    startWeight=s.startWeight||null; startWeightLocked=s.startWeightLocked||false;
+    finLog=s.finLog||[]; goals=s.goals||[];
+  }catch(e){}
+  syncToday();
+}
+function save(){
+  syncToday();
+  try{localStorage.setItem('mdr_v7',JSON.stringify({tasks,history,weightLog,finLog,goals,startWeight,startWeightLocked}));}catch(e){}
+  scheduleSyncToCloud();
+}
+function syncToday(){
+  const k=dKey(new Date());
+  const done=ALL_TASKS.filter(t=>tasks[t.id]).length;
+  history[k]={score:done,perfect:done>=TOTAL};
+}
+function countDone(){return ALL_TASKS.filter(t=>tasks[t.id]).length;}
+function calcStreak(){
+  let s=0,d=new Date();
+  while(true){const k=dKey(d);if(history[k]&&history[k].perfect){s++;d.setDate(d.getDate()-1);}else break;}
+  return s;
+}
+
+// ── RENDER ──
+function renderAll(){
+  renderHeader(); renderStreak(); renderTimeline(); updateProgress();
+  renderHWeekly(); renderAchieve(); renderMilestone(); renderFinancial();
+}
+
+function renderHeader(){
+  document.getElementById('dateDisplay').textContent=
+    new Date().toLocaleDateString('id-ID',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+}
+
+function renderStreak(){
+  const s=calcStreak();
+  document.getElementById('streakNum').textContent=s;
+  const el=document.getElementById('streakDots'); el.innerHTML='';
+  for(let i=0;i<Math.min(Math.max(s,7),14);i++){
+    const d=document.createElement('div');
+    d.className='streak-dot'+(i<s-1?' done':i===s-1&&s>0?' today':'');
+    el.appendChild(d);
+  }
+}
+
+// Map timeline name keywords → task ids for inline checklist
+const TL_TASK_MAP = {
+  'Bangun': 'm1',
+  'Skincare pagi': 's1',
+  'Gym': 'g1',
+  'Probiotik': 'e1',
+  'Sarapan': null,
+  'Deep Work': 'w1',
+  'Makan siang': 'e2',
+  'Omega-3': 'e3',
+  'Meeting': 'w2',
+  'Wrap up': 'w3',
+  'Tennis': ['g2','g3','g4'],
+  'Magnesium': 'e4',
+  'Skincare malam': 's2',
+  'Meditasi': 'm2',
+  'Tidur': null,
+};
+
+function getTlTaskIds(name){
+  for(const key in TL_TASK_MAP){
+    if(name.indexOf(key)!==-1) return TL_TASK_MAP[key];
+  }
+  return null;
+}
+
+function renderTimeline(){
+  const cur=new Date().getHours()+new Date().getMinutes()/60;
+  document.getElementById('tlEl').innerHTML=TIMELINE.map(item=>{
+    const [h,m]=item.time.split(':').map(Number),t=h+m/60,past=t<cur;
+    let p='';
+    if(item.pill==='s')p='<span class="pill pill-s">💊 suplemen</span>';
+    if(item.pill==='g')p='<span class="pill pill-g">olahraga</span>';
+    const ids=getTlTaskIds(item.name);
+    let checkHTML='';
+    if(ids){
+      const idList=Array.isArray(ids)?ids:[ids];
+      checkHTML=idList.map(id=>{
+        if(!id) return '';
+        const task=ALL_TASKS.find(t=>t.id===id);
+        if(!task) return '';
+        const done=tasks[id];
+        return `<span onclick="toggleTask('${id}')" style="display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:3px 9px;border-radius:100px;border:1px solid ${done?'var(--home)':'var(--border)'};background:${done?'rgba(168,200,154,.15)':'transparent'};cursor:pointer;font-size:10px;color:${done?'var(--home)':'var(--muted)'};transition:all .2s;user-select:none">
+          ${done?'✓':''} ${task.emoji}
+        </span>`;
+      }).join('');
+    }
+    return `<div class="tl-item">
+      <div class="tl-time">${item.time}</div>
+      <div class="tl-dot ${past?'active':''}"></div>
+      <div class="tl-cnt">
+        <div class="tl-name" style="opacity:${past?.55:1};display:flex;align-items:center;flex-wrap:wrap;gap:2px">${item.name}${p}${checkHTML}</div>
+        ${item.sub?`<div class="tl-sub">${item.sub}</div>`:''}
+      </div></div>`;
+  }).join('');
+}
+
+function renderCats(){
+  document.getElementById('catsEl').innerHTML='';
+  CATS.forEach((cat,i)=>{
+    const ct=ALL_TASKS.filter(t=>t.cat===cat.id);
+    const done=ct.filter(t=>tasks[t.id]).length;
+    const ac=`var(${cat.color})`;
+    const sec=document.createElement('div');
+    sec.className='cat-sec'; sec.id='cat-'+cat.id;
+    sec.innerHTML=`<div class="cat-hdr" onclick="toggleCat('${cat.id}')">
+      <div class="cat-icon" style="background:rgba(0,0,0,.3);border:1px solid ${ac}22">${cat.icon}</div>
+      <div class="cat-title" style="color:${ac}">${cat.title}</div>
+      <div class="cat-badge">${done}/${ct.length}</div>
+      <div class="cat-toggle">›</div>
+    </div>
+    <div class="tasks-list">${ct.map(t=>{
+      const done=tasks[t.id];
+      return `<div class="task-item${done?' done':''}" id="task-${t.id}" onclick="toggleTask('${t.id}')">
+        <div class="task-cb" style="${done?`background:${ac};border-color:${ac}`:''}">
+          ${done?'✓':''}
+        </div>
+        <div class="task-cnt">
+          <div class="task-text">${t.emoji} ${t.text}</div>
+          <div class="task-meta">
+            <span class="task-freq">🔄 ${t.freq}</span>
+            ${t.timeTag?`<span class="task-ttag">🕐 ${t.timeTag}</span>`:''}
+          </div>
+        </div>
+      </div>`;
+    }).join('')}</div>`;
+    document.getElementById('catsEl').appendChild(sec);
+  });
+}
+
+function updateProgress(){
+  const done=countDone(),pct=Math.round(done/TOTAL*100);
+  document.getElementById('progPct').textContent=pct+'%';
+  document.getElementById('doneCnt').textContent=done;
+  document.getElementById('totalCnt').textContent=TOTAL;
+  document.getElementById('progFill').style.strokeDashoffset=220-(220*pct/100);
+}
+
+// ── HEALTHY CALENDAR ──
+// Sport events by day-of-week: 2=Tue tennis, 3=Wed pilates, 4=Thu padel
+// Grocery: Saturdays in week 1 and 3 of month
+function isWeek13Sat(date){
+  // Is this Saturday in week 1 or 3 of its month?
+  const day=date.getDate();
+  const weekOfMonth=Math.ceil(day/7);
+  return date.getDay()===6&&(weekOfMonth===1||weekOfMonth===3);
+}
+
+function renderHWeekly(){
+  // Rows: Pagi (Gym) and Sore (sport/custom)
+  // Columns: Sen Sel Rab Kam Jum Sab Min (indices 0-6)
+  // Fixed cells: Pagi Senin-Jumat = Gym, Sore Sel=Tennis, Rab=Pilates, Kam=Padel
+  // Custom cells: editable, saved to localStorage key hw_<row>_<col>
+
+  function getHW(row, col){
+    try{ return localStorage.getItem('hw_'+row+'_'+col)||''; }catch(e){return '';}
+  }
+  function setHW(row, col, val){
+    try{ localStorage.setItem('hw_'+row+'_'+col, val); }catch(e){}
+  }
+  function clearHW(){
+    for(let r=0;r<5;r++) for(let c=0;c<7;c++){
+      // Only clear non-fixed custom cells
+      const fixed=isFixed(r,c);
+      if(!fixed) try{ localStorage.removeItem('hw_'+r+'_'+c); }catch(e){}
+    }
+  }
+  window.clearHWeekly = function(){
+    clearHW(); renderHWeekly(); showToast('Healthy Calendar direset ✓');
+  };
+  function isFixed(row, col){
+    // row 0=Pagi, row 1=Sore ; col 0=Sen..4=Jum (gym pagi), col 1=Sel sore tennis, 2=Rab sore pilates, 3=Kam sore padel
+    if(row===0 && col>=0 && col<=4) return 'gym';
+    if(row===1 && col===1) return 'tennis';
+    if(row===1 && col===2) return 'pilates';
+    if(row===1 && col===3) return 'padel';
+    return false;
+  }
+
+  const ROWS = ['Pagi','Sore','Catatan'];
+  let html = '';
+  for(let r=0;r<ROWS.length;r++){
+    html += '<tr>';
+    html += `<td class="hw-fixed">${ROWS[r]}</td>`;
+    for(let c=0;c<7;c++){
+      const fixed = isFixed(r,c);
+      if(fixed==='gym'){
+        html += '<td class="hw-cell hw-gym">🏋️ Gym</td>';
+      } else if(fixed==='tennis'){
+        html += '<td class="hw-cell hw-tennis">🎾 Tennis</td>';
+      } else if(fixed==='pilates'){
+        html += '<td class="hw-cell hw-pilates">🧘 Pilates</td>';
+      } else if(fixed==='padel'){
+        html += '<td class="hw-cell hw-padel">🏸 Padel</td>';
+      } else {
+        const val = getHW(r,c);
+        html += `<td class="hw-cell" contenteditable="true" data-r="${r}" data-c="${c}" style="min-height:36px;outline:none;font-size:12px;color:var(--text)">${val}</td>`;
+      }
+    }
+    html += '</tr>';
+  }
+  document.getElementById('hWeekBody').innerHTML = html;
+
+  // Attach save listeners
+  document.querySelectorAll('#hWeekBody [contenteditable]').forEach(function(el){
+    el.addEventListener('input', function(){
+      setHW(parseInt(el.dataset.r), parseInt(el.dataset.c), el.innerText.trim());
+    });
+  });
+}
+
+// ── ACHIEVEMENT ──
+function renderAchieve(){
+  renderAchMonLbl(); renderAchSummary(); renderAchCal(); renderBadges(); renderPerfList();
+}
+function getAchMonData(){
+  const days=new Date(achY,achM+1,0).getDate(),out={};
+  for(let d=1;d<=days;d++){
+    const k=`${achY}-${String(achM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    out[k]=history[k]||null;
+  }
+  return out;
+}
+function renderAchMonLbl(){
+  document.getElementById('achMonLbl').textContent=
+    new Date(achY,achM,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+}
+function renderAchSummary(){
+  const md=getAchMonData();let perfect=0,tracked=0,ss=0;
+  Object.values(md).forEach(d=>{if(d){tracked++;ss+=d.score;if(d.perfect)perfect++;}});
+  const avg=tracked>0?Math.round(ss/tracked):0;
+  document.getElementById('achSummary').innerHTML=`
+    <div class="sum-card"><div class="sum-num" style="color:var(--gold)">${perfect}</div><div class="sum-lbl">Hari Sempurna ⭐</div></div>
+    <div class="sum-card"><div class="sum-num" style="color:var(--gym)">${tracked}</div><div class="sum-lbl">Hari Aktif</div></div>
+    <div class="sum-card"><div class="sum-num" style="color:var(--mind)">${avg}<span style="font-size:14px;color:var(--muted)">/${TOTAL}</span></div><div class="sum-lbl">Rata-rata</div></div>`;
+}
+function renderAchCal(){
+  const days=new Date(achY,achM+1,0).getDate(),firstDow=new Date(achY,achM,1).getDay();
+  const today=dKey(new Date()); let html='';
+  for(let i=0;i<firstDow;i++) html+='<div class="big-cal-day empty"></div>';
+  for(let d=1;d<=days;d++){
+    const k=`${achY}-${String(achM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const data=history[k],isToday=k===today,isFuture=new Date(k+'T00:00:00')>new Date()&&!isToday;
+    let cls='big-cal-day';
+    if(isToday)cls+=' today'; if(isFuture)cls+=' future';
+    if(data&&data.perfect)cls+=' perfect'; else if(data&&data.score>0)cls+=' partial';
+    let gem='',sc='';
+    if(data&&!isFuture){const p=data.score/TOTAL;gem=data.perfect?'⭐':p>=.7?'✨':p>=.4?'·':'';sc=`${data.score}/${TOTAL}`;}
+    html+=`<div class="${cls}" onclick="dayTap('${k}')">
+      <div class="big-cal-dn">${d}</div>
+      ${gem?`<div class="big-cal-gem">${gem}</div>`:''}
+      ${sc?`<div class="big-cal-sc">${sc}</div>`:''}
+    </div>`;
+  }
+  document.getElementById('achCal').innerHTML=html;
+}
+function renderBadges(){
+  const md=getAchMonData();let perfect=0;
+  Object.values(md).forEach(d=>{if(d&&d.perfect)perfect++;});
+  const streak=calcStreak();
+  document.getElementById('bdgGrid').innerHTML=BADGES.map(b=>{
+    const ok=b.req(perfect,streak);
+    return `<div class="bdg-card ${ok?'on':'off'}">
+      <div class="bdg-ico">${b.icon}</div><div class="bdg-name">${b.name}</div>
+      <div class="bdg-desc">${b.desc}</div>${ok?'<div class="bdg-unlock">✓ Terbuka!</div>':''}
+    </div>`;
+  }).join('');
+}
+function renderPerfList(){
+  const md=getAchMonData();
+  const entries=Object.entries(md).filter(([,d])=>d&&d.perfect).sort((a,b)=>a[0].localeCompare(b[0]));
+  document.getElementById('perfList').innerHTML=entries.length===0
+    ?'<div style="padding:20px;text-align:center;font-size:12px;color:var(--muted)">Belum ada hari sempurna bulan ini 🌱</div>'
+    :entries.map(([k,d])=>{
+        const lbl=new Date(k).toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+        const pct=Math.round(d.score/TOTAL*100);
+        return `<div class="perf-item">
+          <div class="perf-date">${lbl}</div>
+          <div class="perf-bw"><div class="perf-b" style="width:${pct}%"></div></div>
+          <div style="font-size:11px;color:var(--muted);min-width:32px;text-align:right">${d.score}/${TOTAL}</div>
+          <span style="font-size:13px">⭐</span>
+        </div>`;
+      }).join('');
+}
+
+// ── MILESTONE ──
+function renderMilestone(){
+  const logs=weightLog;
+  const latestW=logs.length>0?logs[logs.length-1].w:null;
+  const sw=startWeight; // user-set start weight (locked)
+  const totalLost=sw&&latestW?Math.max(0,parseFloat((sw-latestW).toFixed(1))):0;
+  const targetW=sw?sw-20:null;
+  const pctOverall=sw&&latestW?Math.min(100,Math.round(totalLost/20*100)):0;
+
+  // ── Berat Awal panel ──
+  const locked=startWeightLocked;
+  if(locked && sw){
+    document.getElementById('startWeightDisplay').innerHTML=
+      '<div style="display:flex;align-items:center;gap:12px">'
+      +'<div style="font-family:\'Cormorant Garamond\',serif;font-size:36px;color:var(--muted);line-height:1">'+sw.toFixed(1)+' <span style="font-size:16px">kg</span></div>'
+      +'<div style="flex:1;font-size:11px;color:var(--muted)">Dikunci sebagai berat awal</div>'
+      +'<button onclick="unlockStartWeight()" style="padding:5px 12px;border-radius:100px;border:1px solid rgba(232,138,138,.4);background:rgba(232,138,138,.08);color:#e88a8a;font-family:\'DM Sans\',sans-serif;font-size:11px;cursor:pointer">🔓 Ubah</button>'
+      +'</div>';
+  } else {
+    document.getElementById('startWeightDisplay').innerHTML=
+      '<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">'
+      +'<input id="startWeightInput" type="number" step="0.1" min="40" max="200" placeholder="Masukkan berat awal (kg)" value="'+(sw?sw:'')+'" style="flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:\'DM Sans\',sans-serif;font-size:13px;outline:none;min-width:140px;transition:border-color .2s" onfocus="this.style.borderColor=\'var(--gold)\'" onblur="this.style.borderColor=\'var(--border)\'">'
+      +'<button onclick="lockStartWeight()" style="padding:10px 18px;background:var(--gold);border:none;border-radius:10px;color:#0e0e10;font-family:\'DM Sans\',sans-serif;font-size:12px;font-weight:500;cursor:pointer">🔒 Kunci</button>'
+      +'</div>'
+      +'<div style="font-size:11px;color:var(--muted);margin-top:8px">Masukkan berat awal sebelum memulai program, lalu kunci. Tidak bisa diubah kecuali kamu unlock.</div>';
+  }
+
+  // ── Hero: berat saat ini ──
+  document.getElementById('msHero').innerHTML=
+    '<div class="ms-hero-num">'+( latestW?latestW.toFixed(1)+' kg':'— kg')+'</div>'
+    +'<div style="font-size:12px;color:var(--muted);margin:4px 0 16px">Berat saat ini</div>'
+    +'<div class="ms-weight-row">'
+    +'<div class="ms-w-card"><div class="ms-w-num" style="color:'+( totalLost>0?'var(--gym)':'var(--muted)')+'">-'+totalLost.toFixed(1)+' kg</div><div class="ms-w-lbl">Total Turun</div></div>'
+    +'<div class="ms-w-card"><div class="ms-w-num" style="color:var(--gold)">'+( targetW?targetW.toFixed(1)+' kg':'—')+'</div><div class="ms-w-lbl">Target Ideal</div></div>'
+    +'<div class="ms-w-card"><div class="ms-w-num" style="color:var(--muted)">'+(20-totalLost>0?(20-totalLost).toFixed(1)+' kg':'✓')+' </div><div class="ms-w-lbl">Sisa</div></div>'
+    +'</div>'
+    +'<div class="ms-overall-bar"><div class="ms-overall-fill" style="width:'+pctOverall+'%"></div></div>'
+    +'<div style="font-size:11px;color:var(--muted);text-align:right">'+pctOverall+'% dari 20 kg'+(pctOverall>=100?' 🎉':'')+'</div>';
+
+  // ── Milestone checkpoints ──
+  document.getElementById('msList').innerHTML=MS_CHECKPOINTS.map(cp=>{
+    const achieved=totalLost>=cp.kg;
+    const isCurrent=!achieved&&totalLost>=(cp.kg-2)&&totalLost<cp.kg;
+    let cls='ms-item';
+    if(achieved)cls+=' done-ms'; else if(isCurrent)cls+=' current-ms';
+    return '<div class="'+cls+'">'
+      +'<div class="ms-item-hdr">'
+      +'<div class="ms-item-ico">'+cp.icon+'</div>'
+      +'<div class="ms-item-info"><div class="ms-item-title">'+cp.label+'</div><div class="ms-item-sub">'+cp.sub+'</div></div>'
+      +'<div class="ms-item-status">'+(achieved?'✓ Done':isCurrent?'In Progress':'-'+cp.kg+' kg')+'</div>'
+      +'</div>'
+      +(isCurrent?'<div class="ms-item-body"><div class="ms-prog-bar"><div class="ms-prog-fill" style="width:'+Math.min(100,Math.round(totalLost/cp.kg*100))+'%"></div></div><span style="font-size:10px;color:var(--muted)">'+totalLost.toFixed(1)+' / '+cp.kg+' kg</span></div>':'')
+      +'</div>';
+  }).join('');
+
+  // ── Log riwayat ──
+  const logHTML=logs.length===0
+    ?'<div style="padding:20px;text-align:center;font-size:12px;color:var(--muted)">Belum ada data. Catat berat hari ini ⚖️</div>'
+    :[...logs].reverse().map((entry,i,arr)=>{
+        const prev=arr[i+1];
+        const delta=prev?entry.w-prev.w:0;
+        let dCls='d-same',dTxt='Awal';
+        if(prev){
+          if(delta<-0.05){dCls='d-down';dTxt='↓ '+Math.abs(delta).toFixed(1)+' kg';}
+          else if(delta>0.05){dCls='d-up';dTxt='↑ '+delta.toFixed(1)+' kg';}
+          else{dCls='d-same';dTxt='→ Sama';}
+        }
+        return '<div class="ms-log-item">'
+          +'<div class="ms-log-date">'+new Date(entry.date+'T00:00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'})+'</div>'
+          +'<div class="ms-log-w">'+entry.w.toFixed(1)+' <span style="font-size:12px;color:var(--muted)">kg</span></div>'
+          +'<div class="ms-log-delta '+dCls+'">'+dTxt+'</div>'
+          +'</div>';
+      }).join('');
+  document.getElementById('msLogList').innerHTML=logHTML;
+}
+
+// ── FINANCIAL ──
+function fmtRp(n){
+  if(n>=1000000000) return 'Rp '+(n/1000000000).toFixed(1)+' M';
+  if(n>=1000000) return 'Rp '+(n/1000000).toFixed(1)+' jt';
+  if(n>=1000) return 'Rp '+(n/1000).toFixed(0)+' rb';
+  return 'Rp '+n.toLocaleString();
+}
+function renderFinancial(){
+  const now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const ml=finLog.filter(e=>e.date.startsWith(ym));
+  let income=0,expense=0,invest=0;
+  ml.forEach(e=>{
+    if(e.cat.includes('Pemasukan')) income+=e.amt;
+    else if(e.cat.includes('Investasi')) invest+=e.amt;
+    else expense+=e.amt;
+  });
+  const net=income-expense-invest;
+  document.getElementById('finSummary').innerHTML=
+    '<div class="sum-card" style="border-color:rgba(168,200,154,.2)"><div class="sum-num" style="font-size:14px;color:var(--home)">'+fmtRp(income)+'</div><div class="sum-lbl">💰 Pemasukan</div></div>'
+    +'<div class="sum-card" style="border-color:rgba(232,138,138,.2)"><div class="sum-num" style="font-size:14px;color:#e88a8a">'+fmtRp(expense)+'</div><div class="sum-lbl">💸 Pengeluaran</div></div>'
+    +'<div class="sum-card" style="border-color:rgba(201,169,110,.2)"><div class="sum-num" style="font-size:14px;color:var(--gold)">'+fmtRp(invest)+'</div><div class="sum-lbl">🎯 Investasi</div></div>'
+    +'<div class="sum-card" style="border-color:'+( net>=0?'rgba(168,200,154,.2)':'rgba(232,138,138,.2)')+'"><div class="sum-num" style="font-size:14px;color:'+( net>=0?'var(--home)':'#e88a8a')+'">'+fmtRp(Math.abs(net))+'</div><div class="sum-lbl">'+(net>=0?'✅ Sisa':'🔴 Minus')+'</div></div>';
+
+  // Group log by date for cleaner display
+  const grouped={};
+  [...ml].reverse().forEach(e=>{
+    if(!grouped[e.date]) grouped[e.date]=[];
+    grouped[e.date].push(e);
+  });
+  const dates=Object.keys(grouped).sort((a,b)=>b.localeCompare(a));
+
+  document.getElementById('finLog').innerHTML=ml.length===0
+    ?'<div style="padding:20px;text-align:center;font-size:12px;color:var(--muted)">Belum ada transaksi bulan ini<br><span style="font-size:20px">💸</span></div>'
+    :dates.map(date=>{
+        const dayLabel=new Date(date+'T00:00:00').toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+        const entries=grouped[date];
+        const dayTotal=entries.reduce((s,e)=>s+(e.cat.includes('Pemasukan')?e.amt:-e.amt),0);
+        return '<div style="border-bottom:1px solid rgba(255,255,255,.04)">'
+          +'<div style="padding:8px 16px;background:rgba(0,0,0,.15);display:flex;justify-content:space-between;align-items:center">'
+          +'<span style="font-size:11px;color:var(--muted)">'+dayLabel+'</span>'
+          +'<span style="font-size:11px;color:'+(dayTotal>=0?'var(--home)':'#e88a8a')+'">'+(dayTotal>=0?'+':'')+fmtRp(dayTotal)+'</span>'
+          +'</div>'
+          +entries.map(e=>{
+              const idx=finLog.indexOf(e);
+              const isIncome=e.cat.includes('Pemasukan');
+              const isInvest=e.cat.includes('Investasi');
+              const color=isIncome?'var(--home)':isInvest?'var(--gold)':'#e88a8a';
+              return '<div class="fin-log-item">'
+                +'<div style="font-size:18px;width:28px;text-align:center">'+e.cat.split(' ')[0]+'</div>'
+                +'<div style="flex:1">'
+                +'<div style="font-size:13px;color:'+color+';font-family:\'Cormorant Garamond\',serif">'+fmtRp(e.amt)+'</div>'
+                +(e.note?'<div style="font-size:11px;color:var(--muted)">'+e.note+'</div>':'')
+                +'</div>'
+                +'<div style="font-size:10px;color:var(--muted);padding:2px 7px;border-radius:100px;background:rgba(255,255,255,.05)">'+e.cat.slice(e.cat.indexOf(' ')+1)+'</div>'
+                +'<button class="fin-log-del" onclick="deleteFinLog('+idx+')">✕</button>'
+                +'</div>';
+            }).join('')
+          +'</div>';
+      }).join('');
+  renderGoals();
+}
+
+function renderGoals(){
+  const sel=document.getElementById('goalSelect');
+  if(sel){
+    sel.innerHTML=goals.map((g,i)=>`<option value="${i}">${g.emoji||'🎯'} ${g.name}</option>`).join('');
+  }
+  document.getElementById('goalsList').innerHTML=goals.length===0
+    ?'<div style="font-size:12px;color:var(--muted);padding:12px 0">Belum ada goal. Tambahkan di atas!</div>'
+    :goals.map((g,i)=>{
+        const pct=g.target>0?Math.min(100,Math.round(g.saved/g.target*100)):0;
+        return `<div class="fin-goal">
+          <div class="fin-goal-top">
+            <div class="fin-goal-ico">${g.emoji||'🎯'}</div>
+            <div class="fin-goal-name">${g.name}</div>
+            <div class="fin-goal-pct">${pct}%</div>
+            <button class="fin-goal-del" onclick="deleteGoal(${i})">✕</button>
+          </div>
+          <div class="fin-goal-bar-wrap"><div class="fin-goal-bar" style="width:${pct}%"></div></div>
+          <div class="fin-goal-nums"><span>${fmtRp(g.saved)} terkumpul</span><span>Target ${fmtRp(g.target)}</span></div>
+        </div>`;
+      }).join('');
+}
+
+// ── INTERACTIONS ──
+function resetDailyTasks(){
+  ALL_TASKS.forEach(t=>{delete tasks[t.id];});
+  celebShown=false; save(); renderTimeline(); updateProgress(); renderStreak();
+  syncToday(); showToast('Reset ✓');
+}
+function toggleTask(id){
+  tasks[id]=!tasks[id]; save();
+  const done=countDone();
+  renderTimeline(); updateProgress(); renderStreak();
+  if(tasks[id]){
+    if(done===TOTAL&&!celebShown){celebShown=true;setTimeout(()=>document.getElementById('celeb').classList.add('show'),400);}
+    else showToast(`Task selesai! ${done}/${TOTAL} 🎯`);
+  }else{celebShown=false;showToast('Task dibatalkan');}
+  syncToday();
+  if(document.getElementById('view-achieve').classList.contains('active'))renderAchieve();
+  if(document.getElementById('view-healthy').classList.contains('active'))renderHWeekly();
+}
+
+function toggleCat(id){document.getElementById('cat-'+id).classList.toggle('collapsed');}
+
+function switchView(view,btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.querySelectorAll('.view-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active'); btn.classList.add('active');
+  if(view==='achieve'){renderAchieve();renderMilestone();}
+  if(view==='healthy')renderHWeekly();
+  if(view==='wealthy')renderFinancial();
+  window.scrollTo(0,0);
+}
+
+function changeHCal(d){hCalM+=d;if(hCalM>11){hCalM=0;hCalY++;}if(hCalM<0){hCalM=11;hCalY--;}renderHWeekly();}
+function changeAchMon(d){achM+=d;if(achM>11){achM=0;achY++;}if(achM<0){achM=11;achY--;}renderAchieve();}
+function dayTap(k){const d=history[k];if(!d)return;showToast(`${k}: ${d.score}/${TOTAL} task${d.perfect?' ⭐ Sempurna!':''}`);}
+
+function lockStartWeight(){
+  const inp=document.getElementById('startWeightInput');
+  if(!inp) return;
+  const w=parseFloat(inp.value);
+  if(isNaN(w)||w<30||w>250){showToast('Masukkan berat awal yang valid');return;}
+  startWeight=w; startWeightLocked=true;
+  save(); renderMilestone(); showToast('Berat awal '+w+' kg dikunci 🔒');
+}
+function unlockStartWeight(){
+  startWeightLocked=false;
+  save(); renderMilestone(); showToast('Berat awal bisa diubah');
+}
+function logWeight(){
+  const inp=document.getElementById('weightInput');
+  const w=parseFloat(inp.value);
+  if(isNaN(w)||w<30||w>250){showToast('Masukkan berat valid ⚖️');return;}
+  const today=dKey(new Date());
+  weightLog=weightLog.filter(e=>e.date!==today);
+  weightLog.push({date:today,w});
+  weightLog.sort((a,b)=>a.date.localeCompare(b.date));
+  save(); renderMilestone(); inp.value='';
+  showToast(`Berat ${w} kg dicatat ✓`);
+}
+
+// current selected category
+let _finCat = '';
+function quickCat(cat){
+  _finCat = cat;
+  document.getElementById('finFormCatLabel').textContent = cat + ' — masukkan nominal';
+  document.getElementById('finFormCatLabel').style.color = cat.includes('Pemasukan')?'var(--home)':cat.includes('Investasi')?'var(--gold)':'#e88a8a';
+  document.getElementById('finAmt').focus();
+  // highlight active button
+  document.querySelectorAll('.qcat-btn').forEach(b=>{
+    b.style.opacity = b.textContent.trim()===cat.trim() ? '1' : '0.5';
+    b.style.borderColor = b.textContent.trim()===cat.trim() ? 'var(--gold)' : '';
+  });
+}
+function addTransaction(){
+  if(!_finCat){showToast('Pilih kategori dulu');return;}
+  const amt=parseFloat(document.getElementById('finAmt').value);
+  const note=document.getElementById('finNote').value.trim();
+  if(isNaN(amt)||amt<=0){showToast('Masukkan nominal');return;}
+  finLog.push({date:dKey(new Date()),cat:_finCat,amt,note});
+  save(); renderFinancial();
+  document.getElementById('finAmt').value='';
+  document.getElementById('finNote').value='';
+  document.getElementById('finFormCatLabel').textContent='Pilih kategori di atas →';
+  document.getElementById('finFormCatLabel').style.color='var(--gold)';
+  document.querySelectorAll('.qcat-btn').forEach(b=>{b.style.opacity='1';b.style.borderColor='';});
+  _finCat='';
+  showToast(fmtRp(amt)+' dicatat ✓');
+}
+function openWAPrompt(){
+  // Pre-fill WA message ke saved messages (nomor sendiri)
+  const cat=_finCat||'[kategori]';
+  const msg='💸 Catat pengeluaran:\nKategori: '+cat+'\nJumlah: Rp ___\nKeterangan: ___\n\n(Salin ke app setelah catat)';
+  const url='https://wa.me/?text='+encodeURIComponent(msg);
+  window.open(url,'_blank');
+}
+function exportToWA(){
+  const now=new Date(), ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  const ml=finLog.filter(e=>e.date.startsWith(ym));
+  let income=0,expense=0,invest=0;
+  ml.forEach(e=>{
+    if(e.cat.includes('Pemasukan')) income+=e.amt;
+    else if(e.cat.includes('Investasi')) invest+=e.amt;
+    else expense+=e.amt;
+  });
+  const lines=ml.slice(-10).map(e=>e.cat.split(' ')[0]+' '+fmtRp(e.amt)+(e.note?' ('+e.note+')':''));
+  const msg='📊 Wealthy Calendar — '+now.toLocaleDateString('id-ID',{month:'long',year:'numeric'})+'\n'
+    +'💰 Pemasukan: '+fmtRp(income)+'\n'
+    +'💸 Pengeluaran: '+fmtRp(expense)+'\n'
+    +'🎯 Investasi: '+fmtRp(invest)+'\n'
+    +'✅ Sisa: '+fmtRp(income-expense-invest)+'\n\n'
+    +'10 transaksi terakhir:\n'+lines.join('\n');
+  window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+function deleteFinLog(i){finLog.splice(i,1);save();renderFinancial();showToast('Dihapus ✓');}
+function clearFinLog(){
+  const now=new Date(),ym=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0');
+  finLog=finLog.filter(e=>!e.date.startsWith(ym));
+  save();renderFinancial();showToast('Riwayat bulan ini dihapus');
+}
+
+function addGoal(){
+  const name=document.getElementById('goalName').value.trim();
+  const target=parseFloat(document.getElementById('goalTarget').value);
+  const emoji=document.getElementById('goalEmoji').value.trim()||'🎯';
+  if(!name||isNaN(target)||target<=0){showToast('Isi nama & target goal');return;}
+  goals.push({name,target,saved:0,emoji});
+  save(); renderGoals();
+  document.getElementById('goalName').value='';
+  document.getElementById('goalTarget').value='';
+  document.getElementById('goalEmoji').value='';
+  showToast('Goal ditambahkan ✓');
+}
+function deleteGoal(i){goals.splice(i,1);save();renderGoals();showToast('Goal dihapus ✓');}
+function addToGoal(){
+  const idx=parseInt(document.getElementById('goalSelect').value);
+  const amt=parseFloat(document.getElementById('goalAddAmt').value);
+  if(isNaN(idx)||isNaN(amt)||amt<=0||!goals[idx]){showToast('Pilih goal & masukkan jumlah');return;}
+  goals[idx].saved+=amt;
+  save(); renderGoals();
+  document.getElementById('goalAddAmt').value='';
+  showToast(`${fmtRp(amt)} ditabung ke "${goals[idx].name}" ✓`);
+}
+
+// Demo sim
+function simPerfect(){
+  const days=new Date(achY,achM+1,0).getDate(),today=new Date();
+  for(let d=1;d<=days;d++){
+    const k=`${achY}-${String(achM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    if(new Date(k+'T00:00:00')<=today&&!history[k]){
+      history[k]={score:TOTAL,perfect:true};save();renderAchieve();renderStreak();showToast('⭐ Hari sempurna!');return;
+    }
+  }
+  history[`${achY}-${String(achM+1).padStart(2,'0')}-01`]={score:TOTAL,perfect:true};
+  save();renderAchieve();renderStreak();showToast('⭐ Hari sempurna!');
+}
+function simPartial(){
+  const days=new Date(achY,achM+1,0).getDate(),today=new Date();
+  for(let d=1;d<=days;d++){
+    const k=`${achY}-${String(achM+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    if(new Date(k+'T00:00:00')<=today&&!history[k]){
+      const sc=Math.floor(Math.random()*8)+4;history[k]={score:sc,perfect:false};
+      save();renderAchieve();showToast(`✨ Hari sebagian (${sc}/${TOTAL})`);return;
+    }
+  }
+}
+function clearMon(){
+  const p=`${achY}-${String(achM+1).padStart(2,'0')}-`;
+  Object.keys(history).forEach(k=>{if(k.startsWith(p))delete history[k];});
+  save();renderAchieve();showToast('Data bulan dihapus');
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ── INIT ──
+async function init() {
+  load(); // load localStorage first (instant)
+  renderAll();
+  // Then try to load from cloud (may override local)
+  if (CLOUD_ENABLED) {
+    const cloudLoaded = await loadFromCloud();
+    if (cloudLoaded) {
+      syncToday();
+      renderAll();
+    }
+    // Show cloud status in header
+    const el = document.getElementById('syncStatus');
+    if(el) el.textContent = '☁️ Cloud On';
+  }
+}
+init();
+setInterval(renderHeader, 60000);
+</script>
+</body>
+</html>
